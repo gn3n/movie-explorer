@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TPL6213 research report about R and Shiny using Movie Explorer."><title>Control Structures | Movie Explorer Research</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><a href="index.html"><strong>Movie Explorer</strong><small>R &amp; Shiny Research · TPL6213</small></a><a class="action secondary" href="https://01a26e3f-8543-28a3-6899-e35ce4b42a9b.share.connect.posit.cloud/" target="_blank" rel="noopener">Live application</a></div><nav class="topnav" aria-label="Primary"><a href="index.html">Home</a><a href="background.html">Background</a><a href="basic.html" aria-current="page">Basic Elements</a><a href="application.html">Sample Application</a><a href="references.html">References</a></nav></header><div class="layout"><aside class="sidebar"><h2>Report contents</h2><nav aria-label="Report chapters"><a href="index.html">Home</a><a href="background.html">Background of R and Shiny</a><a href="basic.html">Basic Elements</a><a href="names.html" class="sub">Names and Bindings</a><a href="expressions.html" class="sub">Expressions and Assignment</a><a href="control.html" aria-current="page" class="sub">Control Structures</a><a href="subprograms.html" class="sub">Subprograms</a><a href="application.html">Sample Application</a><a href="references.html">References</a><a class="printlink" href="report.html">Full report / print PDF</a></nav></aside><main class="main"><h1>Control Structures</h1><h2>Explanation and source code</h2><p>Control structures determine how instructions execute, including selection, repetition and recovery from errors (R Core Team, n.d.-a, n.d.-b).</p><h3>Selection — server.R</h3><p class="source-credit">Source: Movie Explorer (RStudio, n.d.-a).</p><pre><code>if (input$genre != &quot;All&quot;) {
+  genre &lt;- paste0(&quot;%&quot;, input$genre, &quot;%&quot;)
+  m &lt;- m %&gt;% filter(Genre %like% genre)
+}</code></pre><p>The condition applies a genre filter only when the user has selected a particular genre. Otherwise, this step is skipped.</p><h3>Extra snippet 1 — Loop</h3><p class="source-credit">Supplementary example prepared for this report; not part of Movie Explorer.</p><pre><code>movies &lt;- c(&quot;Titanic&quot;, &quot;Avatar&quot;, &quot;Interstellar&quot;)
+for (movie in movies) {
+  print(movie)
+}</code></pre><p>The loop traverses the selected collection of titles and prints each movie.</p><h3>Extra snippet 2 — Error handling</h3><p class="source-credit">Supplementary example prepared for this report; not part of Movie Explorer.</p><pre><code>tryCatch({
+  min_reviews &lt;- &quot;invalid&quot;
+  if (!is.numeric(min_reviews)) {
+    stop(&quot;Invalid review value&quot;)
+  }
+}, error = function(e) {
+  print(&quot;Please enter a valid number of reviews.&quot;)
+})</code></pre><p>The validation signals an error for an invalid review value. The handler catches it and produces a user-friendly message instead of allowing an unhandled error (R Core Team, n.d.-a).</p><figure class=""><a href="assets/extra-tests.webp" target="_blank" rel="noopener"><img src="assets/extra-tests.webp" alt="Verified RStudio console output of both extra snippets." loading="lazy"></a><figcaption>Verified RStudio console output of both extra snippets.</figcaption></figure><h2>Comparison of alternatives</h2><div class="table-wrap"><table><thead><tr><th>Alternative</th><th>Suitable usage</th></tr></thead><tbody><tr><td>if</td><td>Perform an action only when a condition holds.</td></tr><tr><td>if...else</td><td>Choose between two cases, e.g. Oscar winner or non-winner.</td></tr><tr><td>for</td><td>Iterate over a known list or vector.</td></tr><tr><td>while</td><td>Repeat while a condition is true; update the condition to ensure termination.</td></tr><tr><td>if validation</td><td>Avoid predictable errors by checking values before operations.</td></tr><tr><td>tryCatch()</td><td>Recover from an error raised while evaluating an operation.</td></tr></tbody></table></div><pre><code>oscars &lt;- 2
+if (oscars &gt; 0) {
+  print(&quot;Won an Oscar&quot;)
+} else {
+  print(&quot;No Oscar&quot;)
+}</code></pre><pre><code>i &lt;- 1
+while (i &lt;= length(movies)) {
+  print(movies[i])
+  i &lt;- i + 1
+}</code></pre><pre><code>if (!is.numeric(min_reviews)) {
+  print(&quot;Invalid input&quot;)
+}</code></pre><h2>Evaluation</h2><div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Evaluation</th></tr></thead><tbody><tr><td>Readability</td><td>Conditions and loops make the flow explicit; excessive nesting reduces clarity.</td></tr><tr><td>Writability</td><td>R provides compact constructs for common tasks.</td></tr><tr><td>Reliability</td><td>Validation and handlers reduce unexpected termination; loops need correct termination conditions.</td></tr><tr><td>Cost</td><td>Efficient filtering and repetition reduce unnecessary operations; unnecessarily repeated work increases processing cost.</td></tr></tbody></table></div><h2>Potential pitfall</h2><pre><code>oscars &lt;- NA
+if (oscars &gt; 0) {
+  print(&quot;Won an Oscar&quot;)
+}</code></pre><p>The condition evaluates to a missing logical value, triggering an error (R Core Team, n.d.-b). Check for missing data before comparison.</p><pre><code>if (!is.na(oscars) &amp;&amp; oscars &gt; 0) {
+  print(&quot;Won an Oscar&quot;)
+}</code></pre><div class="page-links"><a href="expressions.html">Previous: Expressions and Assignment</a><a href="subprograms.html">Next: Subprograms</a></div></main></div></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TPL6213 research report about R and Shiny using Movie Explorer."><title>Subprograms | Movie Explorer Research</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><a href="index.html"><strong>Movie Explorer</strong><small>R &amp; Shiny Research · TPL6213</small></a><a class="action secondary" href="https://01a26e3f-8543-28a3-6899-e35ce4b42a9b.share.connect.posit.cloud/" target="_blank" rel="noopener">Live application</a></div><nav class="topnav" aria-label="Primary"><a href="index.html">Home</a><a href="background.html">Background</a><a href="basic.html" aria-current="page">Basic Elements</a><a href="application.html">Sample Application</a><a href="references.html">References</a></nav></header><div class="layout"><aside class="sidebar"><h2>Report contents</h2><nav aria-label="Report chapters"><a href="index.html">Home</a><a href="background.html">Background of R and Shiny</a><a href="basic.html">Basic Elements</a><a href="names.html" class="sub">Names and Bindings</a><a href="expressions.html" class="sub">Expressions and Assignment</a><a href="control.html" class="sub">Control Structures</a><a href="subprograms.html" aria-current="page" class="sub">Subprograms</a><a href="application.html">Sample Application</a><a href="references.html">References</a><a class="printlink" href="report.html">Full report / print PDF</a></nav></aside><main class="main"><h1>Subprograms</h1><h2>Explanation and source code</h2><p>Functions are reusable subprograms that can accept arguments and return values (R Core Team, n.d.-c, n.d.-f).</p><h3>server.R — movie_tooltip(x)</h3><p class="source-credit">Source: Movie Explorer (RStudio, n.d.-a).</p><pre><code>movie_tooltip &lt;- function(x) {
+  if (is.null(x)) return(NULL)
+  if (is.null(x$ID)) return(NULL)
+
+  all_movies &lt;- isolate(movies())
+  movie &lt;- all_movies[all_movies$ID == x$ID, ]
+
+  paste0(&quot;&lt;b&gt;&quot;, movie$Title, &quot;&lt;/b&gt;&lt;br&gt;&quot;,
+    movie$Year, &quot;&lt;br&gt;&quot;,
+    &quot;$&quot;, format(movie$BoxOffice,
+      big.mark = &quot;,&quot;, scientific = FALSE))
+}</code></pre><p>The parameter <code>x</code> identifies the hovered point. The function retrieves its movie and returns formatted text containing title, year and box office revenue, or NULL when input is unavailable.</p><h3>Parameter passing</h3><p>R normally uses call-by-value semantics with lazy evaluation: supplied arguments are evaluated when needed. Reassigning an ordinary parameter does not modify the caller's binding (R Core Team, n.d.-f).</p><pre><code>reviews &lt;- 80
+update_reviews &lt;- function(x) {
+  x &lt;- 100
+  return(x)
+}
+update_reviews(reviews)  # 100
+print(reviews)          # 80</code></pre><h2>Comparison of alternatives</h2><div class="table-wrap"><table><thead><tr><th>Alternative</th><th>When to use</th></tr></thead><tbody><tr><td>Explicit return</td><td>For an early exit or clearly specified return value.</td></tr><tr><td>Implicit return</td><td>For short functions that naturally end with the result.</td></tr><tr><td>Positional arguments</td><td>For simple calls where the parameter order is obvious.</td></tr><tr><td>Named arguments</td><td>For clarity or when passing arguments in a different order.</td></tr></tbody></table></div><pre><code>convert_boxoffice &lt;- function(x) {
+  return(x * 1e6)
+}
+convert_boxoffice &lt;- function(x) {
+  x * 1e6
+}</code></pre><pre><code>filter_movie &lt;- function(title, year) {
+  paste(title, year)
+}
+filter_movie(&quot;Titanic&quot;, 1997)
+filter_movie(year = 1997, title = &quot;Titanic&quot;)</code></pre><h2>Evaluation</h2><div class="table-wrap"><table><thead><tr><th>Criterion</th><th>Evaluation</th></tr></thead><tbody><tr><td>Readability</td><td>Descriptive function names explain the purpose of a reusable operation.</td></tr><tr><td>Writability</td><td>Functions avoid duplicating code.</td></tr><tr><td>Reliability</td><td>Modular functions allow testing of individual responsibilities.</td></tr><tr><td>Cost</td><td>Reuse reduces development and maintenance effort, with some function-call overhead.</td></tr></tbody></table></div><h2>Potential pitfall</h2><pre><code>convert_boxoffice &lt;- function(x) {
+  result &lt;- x * 1e6
+  &quot;Calculation completed&quot;
+}
+convert_boxoffice(100)</code></pre><p>The function returns the last expression, a string, instead of the intended number (R Core Team, n.d.-c). Use an explicit return to ensure the intended result.</p><pre><code>convert_boxoffice &lt;- function(x) {
+  result &lt;- x * 1e6
+  return(result)
+}</code></pre><div class="page-links"><a href="control.html">Previous: Control Structures</a><a href="application.html">Next: Sample Application</a></div></main></div></body></html>
