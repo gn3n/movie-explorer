@@ -1,2 +1,105 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TPL6213 research report about R and Shiny using Movie Explorer."><title>Background of R and Shiny | Movie Explorer Research</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><a href="index.html" class="brand-home">Movie Explorer</a><a class="live-link" href="https://01a26e3f-8543-28a3-6899-e35ce4b42a9b.share.connect.posit.cloud/" target="_blank" rel="noopener noreferrer">Live application</a></div><nav class="topnav" aria-label="Main navigation"><a href="index.html">Home</a><a href="background.html" aria-current="page">Background</a><a href="basic.html">Basic Elements</a><a href="application.html">Sample Application</a><a href="references.html">References</a></nav></header><div class="layout"><main class="main"><h1>Background of R and Shiny</h1><h2>History and purpose</h2><p>R was developed by Ross Ihaka and Robert Gentleman at the University of Auckland, New Zealand. An early version was announced in 1993. R was influenced by S and Scheme and was designed for statistics, research, teaching and graphics (Ihaka, 1998; R Core Team, n.d.-f; R Project, n.d.).</p><p>In 2012, Joe Cheng introduced Shiny, an R package that lets users build interactive data analysis websites without much web development experience (Cheng, 2012).</p><h2>Language Category and Programming Styles</h2><p>R is a high-level, dynamically typed language designed for statistical computing. It supports multiple programming styles (R Core Team, n.d.-f):</p><div class="table-wrap"><table><thead><tr><th scope="col">Style</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Imperative / Procedural</td><td>Executes instructions in order using conditions and loops.</td></tr><tr><td>Functional</td><td>Functions can be passed to other functions as arguments.</td></tr><tr><td>Object-oriented</td><td>R supports object-oriented programming through systems like S3 and S4.</td></tr><tr><td>Reactive (Shiny)</td><td>Shiny automatically updates related results when the inputs change.</td></tr></tbody></table></div><h2>Common applications</h2><ul><li>Statistical analysis and scientific research.</li><li>Data visualization and interactive dashboards.</li><li>Predictive modelling, classification and clustering.</li></ul><p>The <a href="https://shiny.posit.co/r/gallery/">Shiny Gallery</a> includes real examples such as Movie Explorer, K-means clustering and SuperZip (Posit, n.d.-b).</p><h2>Popularity evidence</h2><div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><td>TIOBE Index, December 2026</td><td>7th</td></tr><tr><td>Index rating</td><td>2.08%</td></tr><tr><td>Stack Overflow language usage, 2026</td><td>4.5%</td></tr></tbody></table></div><h3>TIOBE Index</h3><p>In December 2026, R was seventh in the TIOBE Index with a rating of 2.08% (TIOBE Software, 2026). TIOBE measures online visibility using indicators such as search results for programming resources. It does not count every active user, and languages with more online resources may rank higher.</p><h3>Stack Overflow Developer Survey</h3><p>The 2026 Stack Overflow survey reported that 639 out of 14,099 respondents to the language question used R (4.5%). However, since participation was voluntary and recruitment used Stack Overflow community channels, the results may represent active users of that community more than researchers or statisticians (Stack Exchange Inc., 2026a, 2026b).</p><div class="chart"><strong>Reported language usage — selected languages</strong><div class="barrow "><span>Python</span><div class="bar"><span style="width:58%"></span></div><strong>58%</strong></div><div class="barrow "><span>Java</span><div class="bar"><span style="width:27.6%"></span></div><strong>27.6%</strong></div><div class="barrow "><span>C++</span><div class="bar"><span style="width:24.3%"></span></div><strong>24.3%</strong></div><div class="barrow highlight"><span>R</span><div class="bar"><span style="width:4.5%"></span></div><strong>4.5%</strong></div><div class="barrow "><span>MATLAB</span><div class="bar"><span style="width:3.6%"></span></div><strong>3.6%</strong></div><small>Source: Stack Overflow Developer Survey 2026 (Stack Exchange Inc., 2026b). Percentage of respondents to the language question; multiple selections permitted. ODbL 1.0.</small></div><h3>Conclusion</h3><p>R is still useful for statistics and data science. The two sources measure different things: TIOBE measures online visibility, while the Stack Overflow survey reports language use among respondents. Their percentages cannot be compared directly.</p><h2>Implementation method</h2><p>R supports interpretation and hybrid implementation. It can interpret R expressions directly or translate them to bytecode, which a virtual machine executes. R also supports just-in-time (JIT) bytecode compilation and can use compiled libraries (R Core Team, n.d.-e, n.d.-f).</p><div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Role</th></tr></thead><tbody><tr><td>Interpreter</td><td>Executes R code directly and allows users to run commands in the console.</td></tr><tr><td>Bytecode compilation / JIT</td><td>Converts parts of the R code into bytecode to improve performance.</td></tr></tbody></table></div><h2>Programming environments</h2><div class="table-wrap"><table><thead><tr><th scope="col">Environment</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>RStudio</td><td>An IDE with a code editor, console, plotting and debugging tools (Posit, n.d.-a).</td></tr><tr><td>Posit Cloud</td><td>An online development environment for writing and running R code.</td></tr><tr><td>Visual Studio Code</td><td>Allows users to work with R through extensions (Microsoft, n.d.).</td></tr><tr><td>R Console</td><td>Runs R commands interactively.</td></tr></tbody></table></div><div class="page-links"><a href="index.html">Previous: Home</a><a href="basic.html">Next: Basic Elements</a></div></main></div></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="TPL6213 research report about R and Shiny using Movie Explorer."><title>Background of R and Shiny | Movie Explorer Research</title><style id="academic-layout-v3">
+/* Simple academic layout. Content, images and code follow the final research report. */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #171717;
+  background: #fff;
+  color-scheme: light;
+  font-size: 16px;
+  --rule: #d2d2d2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+a { color: #191919; text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid #222; outline-offset: 4px; }
+header { border-bottom: 1px solid var(--rule); }
+.brand { max-width: 920px; margin: auto; padding: 16px 28px 11px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand-home { font-size: 17px; font-weight: 700; text-decoration: none; }
+.live-link { font-size: 14px; }
+.topnav { max-width: 920px; margin: 0 auto; padding: 0 28px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; }
+.topnav a { font-size: 14px; line-height: 1.5; padding: 4px 0; }
+.topnav a[aria-current] { font-weight: 700; text-decoration-thickness: 2px; }
+.layout { display: block; width: 100%; max-width: 920px; margin: 0 auto; padding: 36px 28px 68px; }
+.main { display: block; width: 100%; min-width: 0; max-width: none; }
+h1, h2, h3 { color: #151515; line-height: 1.3; }
+h1 { font-size: clamp(26px, 3.1vw, 32px); margin: 0 0 20px; font-weight: 700; }
+h2 { font-size: 22px; margin: 32px 0 12px; }
+h3 { font-size: 18px; margin: 24px 0 8px; }
+p { margin: 0 0 16px; }
+.course { margin-bottom: 12px; }
+.website { margin-bottom: 28px; }
+.intro { margin-bottom: 18px; }
+ul, ol { padding-left: 24px; margin: 0 0 18px; }
+li { margin: 0 0 7px; }
+.note { margin: 18px 0; }
+.source-credit { font-size: 14px; color: #444; margin: 0 0 7px; }
+code { font-family: Consolas, "Liberation Mono", monospace; font-size: .92em; }
+pre { margin: 0 0 18px; padding: 14px 16px; border: 1px solid #bcbcbc; background: #f6f6f6; overflow-x: auto; font-size: 14px; line-height: 1.6; tab-size: 2; }
+pre code { font-size: inherit; }
+.table-wrap { margin: 14px 0 24px; max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; }
+th, td { border: 1px solid #b7b7b7; padding: 10px 12px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #f0f0f0; font-weight: 700; }
+figure { margin: 18px 0 30px; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; }
+figure.flow img { max-width: 430px; margin: 0 auto; }
+figcaption { font-size: 14px; line-height: 1.5; margin-top: 9px; }
+.chart { margin: 14px 0 26px; }
+.chart > strong { display: block; margin-bottom: 12px; }
+.barrow { display: grid; grid-template-columns: 90px minmax(0, 1fr) 56px; align-items: center; gap: 12px; margin: 9px 0; }
+.bar { height: 15px; }
+.bar span { display: block; height: 100%; background: #b8b8b8; border: 1px solid #6a6a6a; }
+.barrow.highlight .bar span { background: #555; }
+.barrow strong { text-align: right; font-weight: normal; }
+.chart small { display: block; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+.ref-list { list-style: none; padding: 0; }
+.ref-list li { margin-bottom: 14px; padding-left: 24px; text-indent: -24px; overflow-wrap: anywhere; }
+.license-text { font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.page-links { border-top: 1px solid var(--rule); margin-top: 36px; padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 14px; }
+.print-tools { margin: 0 0 24px; }
+button { cursor: pointer; font: inherit; font-size: 14px; color: #171717; background: #fff; border: 1px solid #aaa; padding: 8px 12px; }
+button:hover { background: #f0f0f0; }
+.print-section { margin: 0 0 45px; }
+.print-section + .print-section { border-top: 1px solid var(--rule); padding-top: 36px; }
+@media (max-width: 760px) {
+  .brand { padding: 15px 20px 8px; }
+  .topnav { padding: 0 20px 12px; gap: 4px 16px; }
+  .topnav a { font-size: 14px; }
+  .layout { padding: 25px 20px 44px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 21px; }
+  .table-wrap table { min-width: 390px; }
+  .barrow { grid-template-columns: 65px minmax(0, 1fr) 46px; gap: 8px; font-size: 14px; }
+  pre { padding: 12px; font-size: 13px; }
+}
+@media print {
+  @page { size: A4; margin: 17mm; }
+  body { font-size: 11pt; line-height: 1.5; }
+  header, .page-links, .screen-only { display: none !important; }
+  .layout { display: block; margin: 0; padding: 0; max-width: none; }
+  .main { max-width: none; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 13.5pt; }
+  h3 { font-size: 11.5pt; }
+  h1, h2, h3, .source-credit { break-after: avoid; }
+  .print-section + .print-section { border: 0; padding-top: 0; break-before: page; }
+  .print-section { margin: 0; }
+  figure, pre, .chart, tr { break-inside: avoid; }
+  figure img { max-height: 155mm; object-fit: contain; }
+  figure.flow img { max-height: 145mm; }
+  pre { font-size: 9pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  table { min-width: 0 !important; font-size: 10pt; }
+  .table-wrap { overflow: visible; }
+  th, .bar span, pre { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  figcaption, .source-credit { font-size: 9pt; }
+}
+
+</style></head><body><header><div class="brand"><a href="index.html" class="brand-home">Movie Explorer</a><a class="live-link" href="https://01a26e3f-8543-28a3-6899-e35ce4b42a9b.share.connect.posit.cloud/" target="_blank" rel="noopener noreferrer">Live application</a></div><nav class="topnav" aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="background.html" aria-current="page">Background</a>
+<a href="basic.html">Basic Elements</a>
+<a href="application.html">Sample Application</a>
+<a href="references.html">References</a>
+</nav></header><div class="layout"><main class="main"><h1>Background of R and Shiny</h1><h2>History and purpose</h2><p>R was developed by Ross Ihaka and Robert Gentleman at the University of Auckland, New Zealand. An early version was announced in 1993. R was influenced by S and Scheme and was designed for statistics, research, teaching and graphics (Ihaka, 1998; R Core Team, n.d.-f; R Project, n.d.).</p><p>In 2012, Joe Cheng introduced Shiny, an R package that lets users build interactive data analysis websites without much web development experience (Cheng, 2012).</p><h2>Language Category and Programming Styles</h2><p>R is a high-level, dynamically typed language designed for statistical computing. It supports multiple programming styles (R Core Team, n.d.-f):</p><div class="table-wrap"><table><thead><tr><th scope="col">Style</th><th scope="col">Description</th></tr></thead><tbody><tr><td>Imperative / Procedural</td><td>Executes instructions in order using conditions and loops.</td></tr><tr><td>Functional</td><td>Functions can be passed to other functions as arguments.</td></tr><tr><td>Object-oriented</td><td>R supports object-oriented programming through systems like S3 and S4.</td></tr><tr><td>Reactive (Shiny)</td><td>Shiny automatically updates related results when the inputs change.</td></tr></tbody></table></div><h2>Common applications</h2><ul><li>Statistical analysis and scientific research.</li><li>Data visualization and interactive dashboards.</li><li>Predictive modelling, classification and clustering.</li></ul><p>The <a href="https://shiny.posit.co/r/gallery/">Shiny Gallery</a> includes real examples such as Movie Explorer, K-means clustering and SuperZip (Posit, n.d.-b).</p><h2>Popularity evidence</h2><div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><td>TIOBE Index, December 2026</td><td>7th</td></tr><tr><td>Index rating</td><td>2.08%</td></tr><tr><td>Stack Overflow language usage, 2026</td><td>4.5%</td></tr></tbody></table></div><h3>TIOBE Index</h3><p>In December 2026, R was seventh in the TIOBE Index with a rating of 2.08% (TIOBE Software, 2026). TIOBE measures online visibility using indicators such as search results for programming resources. It does not count every active user, and languages with more online resources may rank higher.</p><h3>Stack Overflow Developer Survey</h3><p>The 2026 Stack Overflow survey reported that 639 out of 14,099 respondents to the language question used R (4.5%). However, since participation was voluntary and recruitment used Stack Overflow community channels, the results may represent active users of that community more than researchers or statisticians (Stack Exchange Inc., 2026a, 2026b).</p><div class="chart"><strong>Reported language usage — selected languages</strong><div class="barrow "><span>Python</span><div class="bar"><span style="width:58%"></span></div><strong>58%</strong></div><div class="barrow "><span>Java</span><div class="bar"><span style="width:27.6%"></span></div><strong>27.6%</strong></div><div class="barrow "><span>C++</span><div class="bar"><span style="width:24.3%"></span></div><strong>24.3%</strong></div><div class="barrow highlight"><span>R</span><div class="bar"><span style="width:4.5%"></span></div><strong>4.5%</strong></div><div class="barrow "><span>MATLAB</span><div class="bar"><span style="width:3.6%"></span></div><strong>3.6%</strong></div><small>Source: Stack Overflow Developer Survey 2026 (Stack Exchange Inc., 2026b). Percentage of respondents to the language question; multiple selections permitted. ODbL 1.0.</small></div><h3>Conclusion</h3><p>R is still useful for statistics and data science. The two sources measure different things: TIOBE measures online visibility, while the Stack Overflow survey reports language use among respondents. Their percentages cannot be compared directly.</p><h2>Implementation method</h2><p>R supports interpretation and hybrid implementation. It can interpret R expressions directly or translate them to bytecode, which a virtual machine executes. R also supports just-in-time (JIT) bytecode compilation and can use compiled libraries (R Core Team, n.d.-e, n.d.-f).</p><div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Role</th></tr></thead><tbody><tr><td>Interpreter</td><td>Executes R code directly and allows users to run commands in the console.</td></tr><tr><td>Bytecode compilation / JIT</td><td>Converts parts of the R code into bytecode to improve performance.</td></tr></tbody></table></div><h2>Programming environments</h2><div class="table-wrap"><table><thead><tr><th scope="col">Environment</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>RStudio</td><td>An IDE with a code editor, console, plotting and debugging tools (Posit, n.d.-a).</td></tr><tr><td>Posit Cloud</td><td>An online development environment for writing and running R code.</td></tr><tr><td>Visual Studio Code</td><td>Allows users to work with R through extensions (Microsoft, n.d.).</td></tr><tr><td>R Console</td><td>Runs R commands interactively.</td></tr></tbody></table></div><div class="page-links"><a href="index.html">Previous: Home</a><a href="basic.html">Next: Basic Elements</a></div></main></div></body></html>
